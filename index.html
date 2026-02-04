@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AURORA | Torrefação de Alta Precisão</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Inter:wght@200;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --gold: #c5a059;
+            --dark: #080808;
+            --surface: #111111;
+            --white: #ffffff;
+            --transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; scroll-behavior: smooth; }
+
+        body {
+            background-color: var(--dark);
+            color: var(--white);
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* --- HEADER --- */
+        header {
+            padding: 2rem 10%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: fixed;
+            width: 100%;
+            z-index: 1000;
+            background: linear-gradient(to bottom, rgba(8,8,8,0.9), transparent);
+            backdrop-filter: blur(10px);
+        }
+
+        .logo {
+            font-family: 'Cinzel', serif;
+            font-size: 1.8rem;
+            letter-spacing: 2px;
+            color: var(--gold);
+            text-decoration: none;
+        }
+
+        nav a {
+            color: var(--white);
+            text-decoration: none;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-left: 2rem;
+            transition: var(--transition);
+        }
+
+        nav a:hover { color: var(--gold); }
+
+        /* --- HERO --- */
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            padding: 0 10%;
+            background: linear-gradient(to right, #080808 45%, transparent),
+                        url('https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?q=80&w=2070');
+            background-size: cover;
+            background-position: center;
+        }
+
+        .hero-content { max-width: 700px; }
+
+        .hero h1 {
+            font-family: 'Cinzel', serif;
+            font-size: clamp(2.5rem, 8vw, 5rem);
+            line-height: 1.1;
+            margin-bottom: 2rem;
+            text-transform: uppercase;
+        }
+
+        .hero p {
+            color: var(--gold);
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            font-size: 0.8rem;
+            margin-bottom: 1rem;
+        }
+
+        /* --- QUALIDADE --- */
+        .quality {
+            padding: 100px 10%;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .quality-img {
+            width: 100%;
+            height: 500px;
+            background: url('https://images.unsplash.com/photo-1511537190424-bbbab87ac5eb?q=80&w=2070') center/cover;
+            border: 1px solid rgba(197, 160, 89, 0.2);
+        }
+
+        .quality-text h2 {
+            font-family: 'Cinzel', serif;
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            color: var(--gold);
+        }
+
+        .quality-text p {
+            font-size: 1rem;
+            color: #aaa;
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+
+        /* --- MENU --- */
+        .menu-section {
+            padding: 100px 10%;
+            background-color: var(--surface);
+            text-align: center;
+        }
+
+        .menu-title {
+            font-family: 'Cinzel', serif;
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            margin-bottom: 80px;
+            letter-spacing: 4px;
+            color: var(--gold);
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .menu-card {
+            background: var(--dark);
+            border: 1px solid #222;
+            transition: var(--transition);
+            overflow: hidden;
+            text-align: left;
+        }
+
+        .menu-card:hover { border-color: var(--gold); transform: translateY(-10px); }
+
+        .card-img { width: 100%; height: 250px; overflow: hidden; }
+
+        .card-img img { width: 100%; height: 100%; object-fit: cover; transition: var(--transition); }
+
+        .menu-card:hover .card-img img { transform: scale(1.1); }
+
+        .card-content { padding: 25px; }
+
+        .card-content h3 { font-family: 'Cinzel', serif; font-size: 1.4rem; margin-bottom: 10px; }
+
+        .card-content span { color: var(--gold); font-size: 1.1rem; display: block; margin-bottom: 10px; }
+
+        /* --- NOVO RODAPÉ TRABALHADO --- */
+        footer {
+            padding: 120px 10% 40px;
+            background: #050505;
+            border-top: 1px solid #1a1a1a;
+            position: relative;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            gap: 50px;
+            margin-bottom: 80px;
+        }
+
+        .footer-brand .footer-logo {
+            font-family: 'Cinzel', serif;
+            font-size: 2.5rem;
+            color: var(--gold);
+            letter-spacing: 5px;
+            margin-bottom: 20px;
+            display: block;
+        }
+
+        .footer-brand p {
+            color: #666;
+            max-width: 300px;
+            font-size: 0.9rem;
+            font-weight: 200;
+        }
+
+        .footer-col h4 {
+            font-family: 'Cinzel', serif;
+            color: var(--gold);
+            font-size: 0.8rem;
+            letter-spacing: 2px;
+            margin-bottom: 25px;
+            text-transform: uppercase;
+        }
+
+        .footer-col ul { list-style: none; }
+        .footer-col ul li { margin-bottom: 12px; }
+        .footer-col ul li a {
+            color: #888;
+            text-decoration: none;
+            font-size: 0.85rem;
+            transition: 0.3s;
+        }
+        .footer-col ul li a:hover { color: var(--white); }
+
+        .btn-main {
+            display: inline-block;
+            padding: 1.2rem 3rem;
+            border: 1px solid var(--gold);
+            color: var(--gold);
+            text-decoration: none;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            font-size: 0.8rem;
+            transition: var(--transition);
+            margin-top: 20px;
+        }
+
+        .btn-main:hover { background: var(--gold); color: #000; }
+
+        .footer-bottom {
+            padding-top: 40px;
+            border-top: 1px solid #111;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .footer-bottom p {
+            font-size: 0.7rem;
+            color: #333;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .dev-by {
+            color: #444;
+            font-size: 0.7rem;
+            letter-spacing: 1px;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        .dev-by:hover { color: var(--gold); }
+
+        @media (max-width: 900px) {
+            .footer-grid { grid-template-columns: 1fr; text-align: center; }
+            .footer-brand p { margin: 0 auto 30px; }
+            .footer-bottom { flex-direction: column; gap: 20px; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <a href="#" class="logo">AURORA</a>
+        <nav>
+            <a href="#menu">Menu</a>
+            <a href="#experiencia">A Arte</a>
+            <a href="#contato">Reservar</a>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <div class="hero-content">
+            <p>Direct from Micro-lots</p>
+            <h1>O Café em sua forma mais pura.</h1>
+            <a href="#menu" class="btn-main">Descobrir Menu</a>
+        </div>
+    </section>
+
+    <section class="quality" id="experiencia">
+        <div class="quality-img"></div>
+        <div class="quality-text">
+            <h2>Precisão na Torra</h2>
+            <p>Cada grão que servimos passa por um processo de seleção óptica. Nossa torra é controlada por sensores de temperatura de alta precisão.</p>
+            <p>Entregamos engenharia a serviço do paladar.</p>
+            <a href="#contato" class="btn-main">Nossa Origem</a>
+        </div>
+    </section>
+
+    <section class="menu-section" id="menu">
+        <h2 class="menu-title">SELEÇÃO</h2>
+        
+        <div class="menu-grid">
+            <div class="menu-card">
+                <div class="card-img">
+                    <img src="https://images.unsplash.com/photo-1510591509098-f4fdc6d0ff04?q=80&w=2000" alt="Espresso">
+                </div>
+                <div class="card-content">
+                    <span>R$ 28</span>
+                    <h3>Aurora Black</h3>
+                    <p>Extração concentrada com notas de chocolate amargo e avelã torrada.</p>
+                </div>
+            </div>
+
+            <div class="menu-card">
+                <div class="card-img">
+                    <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?q=80&w=2000" alt="V60 Etiópia">
+                </div>
+                <div class="card-content">
+                    <span>R$ 35</span>
+                    <h3>V60 Etiópia</h3>
+                    <p>Filtragem limpa com corpo leve e acidez brilhante de frutas vermelhas.</p>
+                </div>
+            </div>
+
+            <div class="menu-card">
+                <div class="card-img">
+                    <img src="https://images.unsplash.com/photo-1534706936160-d5ee67737249?q=80&w=2000" alt="Latte">
+                </div>
+                <div class="card-content">
+                    <span>R$ 22</span>
+                    <h3>Velvet Latte</h3>
+                    <p>Textura sedosa com leite vaporizado em microespuma de alta densidade.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer id="contato">
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <span class="footer-logo">AURORA</span>
+                <p>A união entre a ciência da torra e a arte da xícara perfeita. Experiência sensorial em cada microlote.</p>
+                <a href="#" class="btn-main">Agendar Experiência</a>
+            </div>
+            
+            <div class="footer-col">
+                <h4>Navegação</h4>
+                <ul>
+                    <li><a href="#menu">Menu Seleção</a></li>
+                    <li><a href="#experiencia">Nossa Torrefação</a></li>
+                    <li><a href="#inicio">Início</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h4>Contato</h4>
+                <ul>
+                    <li><a href="#">Brasília / DF</a></li>
+                    <li><a href="#">+55 61 98109-1198</a></li>
+                    <li><a href="#">@aurora.cafe</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; 2026 TORREFAÇÃO AURORA. TODOS OS DIREITOS RESERVADOS.</p>
+            <a href="#" class="dev-by">PROJETADO POR SANTORO VANTT</a>
+        </div>
+    </footer>
+
+</body>
+</html>
